@@ -50,3 +50,109 @@
   "strictly_transfer_message":true //严格转发模式，转发之前需要从redis中查询用户在线状态。如果为false，则只要RPC可用，则转发。  
 }
 ~~~
+# ServiceCenter  
+## 概要  
+  ServiceCenter服务器在一个区域或者集群中只有一个实例，只用于工程师登录和转发对用户的消息。ServiceCenter为UserCenter提供RPC Server能力，  
+  可以接受UserCenter的RPC连接。只有建立RPC连接之后，工程师才能与用户进行会话。没有RPC连接时，ServiceCenter允许工程师登录和在线。  
+  每个UserCenter通过RPC连接到ServiceCenter之后，ServiceCenter将本机在线的工程师列表转发给UserCenter。也就是说，每个UserCenter都保持  
+  一份ServiceCenter的工程师在线列表。这样，用户端来查询工程师列表时，UserCenter只在本机内存中查找。  
+  当然，工程师登录、下线、改变状态也可以通过RPC连接即时通知所有的UserCenter，UserCenter自行更新内存中的工程师列表状态。  
+  工程师发送给用户的消息，ServiceCenter有两种方式转发给UserCenter，其一是直接广播给每个UserCenter，UserCenter自行判断这个消息的目标用户  
+  是否在本机，如果在则转发，否则无视。其二，就是所谓的严格转发模式，先查redis确定用户的登录的UserCenter名称，然后指转给一个或者多个  
+  UserCenter，用户可能在多个UserCenter上登录，所以，这里可能转发给多个。  
+## 配置说明  
+  ServiceCenter服务器需要配置一个唯一的名称。同时对外提供TCP登录端口和websocket登录端口。  
+~~~
+{
+  "server_id":"bjsc", //服务器唯一名称
+  "console_log_level": 0,
+  "heartbeat_timeout_ms": 300000,
+  "timing_wheel_granularity": 10,
+  "user_buckets": 128,
+  "max_conn_thread_count": 5,
+  "max_task_thread_count": 5,
+  "memory_monitor_release_threshold": 60,
+  "memory_monitor_io_interval_ms": 300000,
+  "boss_listen_port": 12888,
+  "redis_ip": "127.0.0.1",
+  "redis_port": 6379,
+  "ws_port": 12889,
+  "ws_options": 0,
+  "ws_protocol_name": "ws",
+  "max_websocket_thread_count":5,
+  "websocket_ka_string":"300,6,60",
+  "push_server_url": "http://xxx/push",
+  "db_host": "127.0.0.1", //ServiceCenter需要数据库保存工程师在线/下线日志
+  "db_port": 3306,
+  "db_user": "xx",
+  "db_password": "xx",
+  "db_name": "xx",
+  "db_table_name": "xx",
+  "db_keepalive_interval":600,
+  "public_user_state_push_url": "http:/xxx/alarm", //工程师状态变化的消息推送接口
+  "private_key_string": "",
+  "enable_user_push":true,
+  "force_push":true,
+  "service_center_server_port":12890, //ServiceCenter RPC server端口
+  "strictly_transfer_message":false //严格消息模式，同上  
+}
+~~~
+
+# MessageRouter  
+## 概要  
+  MessageRouter用于在多个UserCenter之间进行转发消息。与ServiceCenter没有关系，并且ServiceCenter不会连接到MessageRouter。  
+  每个UserCenter都要尝试与MessageRouter建立RPC连接。其中包含登录过程，提供自己的一些基本信息。同时，MessageRouter也会将UserCenter  
+  的连接情况报告给其他的UserCenter。就是说，每个UserCenter都会维持其他UserCenter在线的信息，这对消息转发是由帮助的。  
+## 配置  
+  MessageRouter不需要数据库和redis，单纯提供消息转发。  
+~~~
+{
+  "console_log_level": 0,
+  "heartbeat_timeout_ms": 30000,//RPC连接超时时间 
+  "timing_wheel_granularity": 6, //用于处理心跳和超时
+  "boss_listen_port": 10888, //侦听的端口
+  "memory_monitor_release_threshold": 60,
+  "memory_monitor_io_interval_ms": 300000
+}
+~~~
+# Redis结构  
+  redis将用户的登录信息与在线状态分开存储。  
+## 登录信息  
+  登录信息包含多端登录的信息。key的设计如下  
+~~~
+以UserId作为key，每个key下面最多有7个域。  
+1.token，用于后台服务器写入token，这是兼容旧版本，新版本建议不要用。  
+2.token:0,表示桌面端登录的token。桌面端包含网页登录。    
+3.token:1,表示移动端登录的token，移动端目前只有IOS和android，二者均属移动端，不能同时登录，会踢掉前一次登录。  
+4.token:2,表示UWP登录。  
+5.device:0,表示桌面端的最近一次登录信息，json格式。  
+6.device:1，表示移动端最近一次登录信息，格式如上。  
+7.device:2，表示UWP最近一次登录信息，同上。  
+这里需要说明，原先的token在新版本最好不要用，服务器会做兼容。因为，既然允许多端登录，每次登录都会给不同的token，所以要区分开。  
+一般而言，服务器只在登录的时候查询一次token，以后会保存在内存中。所以基本上以前的版本是可以正常使用的。但是，如果UserCenter有多个实例，  
+此刻同一个账号可能通过不同的UserCenter登录，写入redis的时机不再是有序的，所以，此刻拿到的token可能是另外一个平台登录的，造成登录失败。  
+登录信息格式如下：  
+{"address":"127.0.0.1:22070","channel_id":"hp","platform":7,"push_id":"thisisfakeuserpushid","sid":"bjuc","type":1,"uid":"C000000000000000","uptime":"2021/5/2 17:4:2"}  
+其中：sid：表示从哪个UserCenter服务器登录。此信息非常关键，消息转发的时候要用到。  
+address：用户端的外网地址。如果上了nginx之后，这个地址不再有意义。可能取到的都是nginx服务器地址。  
+uptime：登录的服务器时间。  
+注意：这里不再包含在线状态。 
+~~~
+## 在线信息  
+每个账号的每个端在线信息都存储在以登录服务器sid为key的哈希表中。
+~~~
+格式；key：serviceid  
+     field:userid:platformType
+     value:0~4,0:离线，1：在线，2：忙碌，3：离开，4：隐身  
+~~~  
+## 平台类型  
+Windows，Linux，Web属于桌面端，类型为0.  
+UWP是独立的存在，类型为2  
+Android，IOS表示移动端，类型为1 
+踢人规则：  同一个类型踢掉前一次登录的账号。不同的类型允许同时在线。  
+一个账号登录，会通知其他平台的连接。  
+## 外部如何查询用户的在线状态  
+先查登录表，同时读取 device:0,device:1,device:2，获得三个平台的sid。  
+分别通过sid查询在线状态。如果是pipeline处理，需要请求两次redis。 
+多个平台，只要有一个在线就算在线。理论上，如果是移动端或者UWP，只要配置了pushid也应该算做在线。  
+现代即时通讯已经没有离线这个说法了。  
