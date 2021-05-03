@@ -36,6 +36,7 @@
   "boss_listen_port": 13888, //TCP侦听端口，只允许一个。  
   "redis_ip": "127.0.0.1", //redis数据库地址  
   "redis_port": 6379, //redis数据库连接端口  
+  "redis_timeout":"1500,2000", //第一个是redis连接超时，第二个是读写超时，毫秒计
   "ws_port": 13889, //webservice登录端口  
   "ws_options": 0, //websocket的一些选项，可以参考libwebsockets官方网站  
   "ws_protocol_name": "ws", //websocket scheme，客户端连接时，ws://ip:port。  
@@ -77,6 +78,7 @@
   "boss_listen_port": 12888,
   "redis_ip": "127.0.0.1",
   "redis_port": 6379,
+  "redis_timeout":"1500,2000", //第一个是redis连接超时，第二个是读写超时，毫秒计
   "ws_port": 12889,
   "ws_options": 0,
   "ws_protocol_name": "ws",
