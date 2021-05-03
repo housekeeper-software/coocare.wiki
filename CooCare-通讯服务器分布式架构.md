@@ -98,13 +98,13 @@
 }
 ~~~
 
-# MessageRouter  
+# MessageRoute  
 ## 概要  
-  MessageRouter用于在多个UserCenter之间进行转发消息。与ServiceCenter没有关系，并且ServiceCenter不会连接到MessageRouter。  
-  每个UserCenter都要尝试与MessageRouter建立RPC连接。其中包含登录过程，提供自己的一些基本信息。同时，MessageRouter也会将UserCenter  
+  MessageRoute用于在多个UserCenter之间进行转发消息。与ServiceCenter没有关系，并且ServiceCenter不会连接到MessageRoute。  
+  每个UserCenter都要尝试与MessageRoute建立RPC连接。其中包含登录过程，提供自己的一些基本信息。同时，MessageRoute也会将UserCenter  
   的连接情况报告给其他的UserCenter。就是说，每个UserCenter都会维持其他UserCenter在线的信息，这对消息转发是由帮助的。  
 ## 配置  
-  MessageRouter不需要数据库和redis，单纯提供消息转发。  
+  MessageRoute不需要数据库和redis，单纯提供消息转发。  
 ~~~
 {
   "console_log_level": 0,
