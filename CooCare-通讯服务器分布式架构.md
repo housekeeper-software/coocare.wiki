@@ -170,7 +170,10 @@ Android，IOS表示移动端，类型为1
 # 其他  
  如果ServiceCenter未启动，UserCenter会等待，直到RPC登录到ServiceCenter，并且获取到在线工程师列表，UserCenter会真正启动。  
  RPC默认超时为30秒，每隔10秒发心跳包。断线之后，每隔1秒尝试重连。  
- 如果只有一台UserCenter，可以不配置MessageRouter，也不用启动MessageRouter。  
+ 如果只有一台UserCenter，可以不配置MessageRouter，也不用启动MessageRouter。 
+ 从架构图上看，ServiceCenter也是可以通过MessageRouter与UserCenter交换信息的，理论和实践都是可行的。之所以没这么做，主要是考虑到  
+ 每个UserCenter与ServiceCenter保持一条独立的长连接，这样性能会好一些，可以比较充分的发挥系统的性能。  
+ 如果去掉ServiceCenter这个角色，那么系统就是变成一个没有角色之分的IM通讯系统，可以独立使用。   
 
 # 在线状态补充说明  
  UserCenter和ServiceCenter在启动或者正常退出之际，都会清理redis属于自己sid的key，从而清除本实例的全部在线信息。  
