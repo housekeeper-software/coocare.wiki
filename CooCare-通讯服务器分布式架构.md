@@ -166,3 +166,16 @@ Android，IOS表示移动端，类型为1
  如果ServiceCenter未启动，UserCenter会等待，直到RPC登录到ServiceCenter，并且获取到在线工程师列表，UserCenter会真正启动。  
  RPC默认超时为30秒，每隔10秒发心跳包。断线之后，每隔1秒尝试重连。  
  如果只有一台UserCenter，可以不配置MessageRouter，也不用启动MessageRouter。  
+
+# 在线状态补充说明  
+ UserCenter和ServiceCenter在启动或者正常退出之际，都会清理redis属于自己sid的key，从而清除本实例的全部在线信息。  
+ 如果需要手工处理，首先要知道serviceid。然后执行redis命令: del serviceid即可。  
+ 根据上述机制，redis中保存的用户在线状态是准确可靠的。  
+
+#常用shell命令  
+~~~
+--cmd=quit,--cmd=stop是通知进程正常退出。此刻会清理redis。  
+--cmd=debug，动态设置日志等级到调试模式。  
+--cmd=ndebug,动态设置日志等级到生产模式。  
+--cmd=user，一般可以查询实时在线用户数。  
+~~~
