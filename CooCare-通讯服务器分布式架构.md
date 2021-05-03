@@ -45,6 +45,7 @@
   "force_push": true, //是否强制推送，由于TCP连接是否存活，有一定的超时时间，如果强制推送，就是同样的消息也走推送到达。默认：YES  
   "enable_user_push":true, //是否允许用户端推送。能够支持推送的一般包括UWP，android，IOS等平台。desktop不支持。  
   "private_key_string": "", //如果启用TLS通讯，则需要配置证书的密码。  
+  "rpc_timeout_ms":30000, //RPC 超时时间，毫秒
   "service_center_server":"127.0.0.1:12890",//ServiceCenter的RPC服务器地址  
   "message_router_server":"127.0.0.1:10888",//MessageRouter的RPC服务器地址  
   "strictly_transfer_message":true //严格转发模式，转发之前需要从redis中查询用户在线状态。如果为false，则只要RPC可用，则转发。  
@@ -93,6 +94,7 @@
   "private_key_string": "",
   "enable_user_push":true,
   "force_push":true,
+  "rpc_timeout_ms":30000, //RPC 超时时间，毫秒
   "service_center_server_port":12890, //ServiceCenter RPC server端口
   "strictly_transfer_message":false //严格消息模式，同上  
 }
@@ -108,7 +110,7 @@
 ~~~
 {
   "console_log_level": 0,
-  "heartbeat_timeout_ms": 30000,//RPC连接超时时间 
+  "rpc_timeout_ms":30000, //RPC 超时时间，毫秒
   "timing_wheel_granularity": 6, //用于处理心跳和超时
   "boss_listen_port": 10888, //侦听的端口
   "memory_monitor_release_threshold": 60,
