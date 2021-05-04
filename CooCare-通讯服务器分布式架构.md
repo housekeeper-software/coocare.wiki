@@ -43,8 +43,7 @@
   "max_websocket_thread_count":5, //websocket连接线程数  
   "websocket_ka_string":"300,6,60", //websocket连接超时的一些设定  
   "push_server_url": "http://xxx/push", //如果需要推送，这里给出推送的web service请求接口地址。  
-  "force_push": true, //是否强制推送，由于TCP连接是否存活，有一定的超时时间，如果强制推送，就是同样的消息也走推送到达。默认：YES  
-  "enable_user_push":true, //是否允许用户端推送。能够支持推送的一般包括UWP，android，IOS等平台。desktop不支持。  
+  "force_push": true, //是否强制推送，由于TCP连接是否存活，有一定的超时时间，如果强制推送，就是同样的消息也走推送到达。默认：YES    
   "private_key_string": "", //如果启用TLS通讯，则需要配置证书的密码。  
   "rpc_timeout_ms":30000, //RPC 超时时间，毫秒
   "service_center_server":"127.0.0.1:12890",//ServiceCenter的RPC服务器地址  
@@ -94,7 +93,6 @@
   "db_keepalive_interval":600,
   "public_user_state_push_url": "http:/xxx/alarm", //工程师状态变化的消息推送接口
   "private_key_string": "",
-  "enable_user_push":true,
   "force_push":true,
   "rpc_timeout_ms":30000, //RPC 超时时间，毫秒
   "service_center_server_port":12890, //ServiceCenter RPC server端口
