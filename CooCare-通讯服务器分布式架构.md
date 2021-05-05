@@ -171,7 +171,8 @@ Android，IOS表示移动端，类型为1
  如果只有一台UserCenter，可以不配置MessageRouter，也不用启动MessageRouter。 
  从架构图上看，ServiceCenter也是可以通过MessageRouter与UserCenter交换信息的，理论和实践都是可行的。之所以没这么做，主要是考虑到  
  每个UserCenter与ServiceCenter保持一条独立的长连接，这样性能会好一些，可以比较充分的发挥系统的性能。  
- 如果去掉ServiceCenter这个角色，那么系统就是变成一个没有角色之分的IM通讯系统，可以独立使用。   
+ 如果去掉ServiceCenter这个角色，那么系统就是变成一个没有角色之分的IM通讯系统，可以独立使用。  
+ 新版服务器内存使用量增大了一些，使用uint32_t作为连接标识，可以使用42亿次不会重复。以前的版本使用fd作为连接标识，理论上存在错误的风险。     
 
 # 在线状态补充说明  
  UserCenter和ServiceCenter在启动或者正常退出之际，都会清理redis属于自己sid的key，从而清除本实例的全部在线信息。  
