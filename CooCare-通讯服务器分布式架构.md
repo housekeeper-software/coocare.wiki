@@ -193,6 +193,6 @@ Android，IOS表示移动端，类型为1
 
 # 内存回收  
   "memory_monitor_release_threshold": 60, //当服务器内存使用率超过这个数，开始回收内存。  
-  "memory_monitor_io_interval_ms": 300000,//检测内存使用率的周期。  
+  "memory_monitor_io_interval_ms": 720000,//检测内存使用率的周期。  
   如果多个服务器部署在一个主机上，是否考虑只允许一个服务器检测内存使用量。  
   memory_monitor_release_threshold：0，则可禁止某个进程监控和回收内存。这样对系统来说，更加优化。  
