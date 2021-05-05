@@ -26,13 +26,13 @@
 {
   **"server_id":"bjuc"**, //在当前服务器集群中，必须保持唯一性  
   "console_log_level": 0, //log等级，生产环境设置为2 
-  "heartbeat_timeout_ms": 300000, //连接超时时间，建议是300秒，表示超过300秒没有交互，认为连接中断。  
+  "heartbeat_timeout_ms": 720000, //连接超时时间，建议是720秒，表示超过720秒没有交互，认为连接中断。  
   "timing_wheel_granularity": 10, //用于处理心跳和超时。  
   "user_buckets": 128,  //根据UID将用户存储到不同的桶里，提高读写锁的效率，128是上限。  
   "max_conn_thread_count": 5, //TCP连接线程数，根据CPU核心数而定。  
   "max_task_thread_count": 5, //任务处理线程数，根据CPU核心数而定。  
   "memory_monitor_release_threshold": 60, //当服务器内存使用率超过这个数，开始回收内存。  
-  "memory_monitor_io_interval_ms": 300000,//检测内存使用率的周期。  
+  "memory_monitor_io_interval_ms": 720000,//检测内存使用率的周期。  
   "boss_listen_port": 13888, //TCP侦听端口，只允许一个。  
   "redis_ip": "127.0.0.1", //redis数据库地址  
   "redis_port": 6379, //redis数据库连接端口  
@@ -67,13 +67,13 @@
 {
   "server_id":"bjsc", //服务器唯一名称
   "console_log_level": 0,
-  "heartbeat_timeout_ms": 300000,
+  "heartbeat_timeout_ms": 720000,
   "timing_wheel_granularity": 10,
   "user_buckets": 128,
   "max_conn_thread_count": 5,
   "max_task_thread_count": 5,
   "memory_monitor_release_threshold": 60,
-  "memory_monitor_io_interval_ms": 300000,
+  "memory_monitor_io_interval_ms": 720000,
   "boss_listen_port": 12888,
   "redis_ip": "127.0.0.1",
   "redis_port": 6379,
@@ -114,7 +114,7 @@
   "timing_wheel_granularity": 6, //用于处理心跳和超时
   "boss_listen_port": 10888, //侦听的端口
   "memory_monitor_release_threshold": 60,
-  "memory_monitor_io_interval_ms": 300000
+  "memory_monitor_io_interval_ms": 720000
 }
 ~~~
 # Redis结构  
