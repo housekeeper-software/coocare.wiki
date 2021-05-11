@@ -49,6 +49,7 @@
   "service_center_server":"127.0.0.1:12890",//ServiceCenter的RPC服务器地址  
   "message_router_server":"127.0.0.1:10888",//MessageRouter的RPC服务器地址  
   "strictly_transfer_message":true //严格转发模式，转发之前需要从redis中查询用户在线状态。如果为false，则只要RPC可用，则转发。  
+  _****"strictly_transfer_message":true****_ //见负载均衡
 }
 ~~~
 # ServiceCenter  
@@ -205,6 +206,8 @@ Android，IOS表示移动端，类型为1
 目前测试过nginx和HAproxy,最终HAProxy达到了目标。  
 因为用到了TCP和websocket，所以负载均衡同时需要在4层和7层上代理。 HAProxy的配置文件如下：   
 这个配置不是最优的，但可以工作。
+**负载均衡的后端服务器正常情况不能获得真实客户端IP，需要在负载均衡开启HA Proxy协议。目前UserCenter支持 V1,V2版本的协议，但V2尚未测试过。  **
+**如果UserCenter不再负载均衡的后端，上面加黑的配置项则不需要。 ** 
 ~~~
 #---------------------------------------------------------------------
 # Example configuration for a possible web application.  See the
