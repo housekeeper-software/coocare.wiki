@@ -5,7 +5,7 @@
   服务器群组规划到一个独立的区域中，其中包含ServiceCenter,UserCenter,redis,mysql,MessageRouter等。总之，是个与其他区域无关  
   的独立运作环境。  
 # 架构图  
-  ![](https://github.com/housekeeper-software/coocare/blob/main/cooare.svg)
+  ![](https://github.com/housekeeper-software/coocare/blob/main/coocare.svg)
   
 # UserCenter  
 ## 概要  
