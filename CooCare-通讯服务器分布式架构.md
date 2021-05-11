@@ -64,6 +64,7 @@
   UserCenter，用户可能在多个UserCenter上登录，所以，这里可能转发给多个。  
 ## 配置说明  
   ServiceCenter服务器需要配置一个唯一的名称。同时对外提供TCP登录端口和websocket登录端口。  
+  ServiceCenter也可以部署在负载均衡的后面  
 ~~~
 {
   "server_id":"bjsc", //服务器唯一名称
