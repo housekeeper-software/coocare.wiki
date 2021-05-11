@@ -271,7 +271,7 @@ defaults
   timeout tunnel  1h  #客户端和服务器端通道非活动超时时间
   log 127.0.0.1 local0 info #默认日志配置
 
-listen websocket-26888
+listen usercenter-websocket-26888
   bind 0.0.0.0:26888
   mode http
   option http-keep-alive
@@ -281,10 +281,20 @@ listen websocket-26888
   balance roundrobin
   server websrv1 127.0.0.1:13889 check
   server websrv2 127.0.0.1:13189 check
+
+                   
+#---------------------------------------------------------------------
+# main frontend which proxys to the backends
+#---------------------------------------------------------------------
+
+#---------------------------------------------------------------------
+# static backend for serving up images, stylesheets and such
+#---------------------------------------------------------------------
+
 #---------------------------------------------------------------------
 # round robin balancing between the various backends
 #---------------------------------------------------------------------
-listen usercenter-16888
+listen usercenter-tcp-16888
   bind 0.0.0.0:16888
   balance roundrobin
   mode tcp
@@ -295,6 +305,27 @@ listen usercenter-16888
   server s1 127.0.0.1:13888 weight 1 maxconn 200000 check send-proxy
   server s2 127.0.0.1:13188 weight 1 maxconn 200000 check send-proxy
 
+listen servicecenter-websocket-46888
+  bind 0.0.0.0:46888
+  mode http
+  option http-keep-alive
+  stats enable
+  option forwardfor #如果后端服务器需要获得客户端真实ip需要配置的参数，可以从Http Header中获得客户ip
+  log global
+  maxconn 10000
+  balance roundrobin
+  server websrv1 127.0.0.1:12889 check
+
+listen servicecenter-tcp-36888
+  bind 0.0.0.0:36888
+  balance roundrobin
+  mode tcp
+  maxconn 10000
+  stats enable
+  option tcplog
+  log global
+  server s1 127.0.0.1:12888 weight 1 maxconn 10000 check send-proxy
+
 listen admin_stats
 	bind 0.0.0.0:8099 #监听端口
 	mode http         #http的7层模式
@@ -304,5 +335,6 @@ listen admin_stats
 	maxconn 10
 	stats refresh 30s #统计页面自动刷新时间
 	stats uri /stats
+
 
 ~~~
