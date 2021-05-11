@@ -135,7 +135,7 @@
 一般而言，服务器只在登录的时候查询一次token，以后会保存在内存中。所以基本上以前的版本是可以正常使用的。但是，如果UserCenter有多个实例，  
 此刻同一个账号可能通过不同的UserCenter登录，写入redis的时机不再是有序的，所以，此刻拿到的token可能是另外一个平台登录的，造成登录失败。  
 登录信息格式如下：  
-{"address":"127.0.0.1:22070","channel_id":"hp","platform":7,"push_id":"thisisfakeuserpushid","sid":"bjuc","type":1,"uid":"C000000000000000","uptime":"2021/5/2 17:4:2"}  
+{"address":"127.0.0.1","channel_id":"hp","platform":7,"push_id":"thisisfakeuserpushid","sid":"bjuc","type":1,"uid":"C000000000000000","uptime":"2021/5/2 17:4:2"}  
 其中：sid：表示从哪个UserCenter服务器登录。此信息非常关键，消息转发的时候要用到。  
 address：用户端的外网地址。如果上了nginx之后，这个地址不再有意义。可能取到的都是nginx服务器地址。  
 uptime：登录的服务器时间。  
