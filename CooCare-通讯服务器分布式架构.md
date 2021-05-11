@@ -197,3 +197,109 @@ Android，IOS表示移动端，类型为1
   "memory_monitor_io_interval_ms": 720000,//检测内存使用率的周期。  
   如果多个服务器部署在一个主机上，是否考虑只允许一个服务器检测内存使用量。  
   memory_monitor_release_threshold：0，则可禁止某个进程监控和回收内存。这样对系统来说，更加优化。  
+
+# 负载均衡  
+如有多个UserCenter实例部署在同一个主机或者不同的主机中，需要前置负载均衡。一般，如果负载均衡不与UserCenter部署在同一个主机，则所有的UserCenter均不需要公网IP。  
+只要负载均衡有公网IP即可。  
+负载均衡可以购买阿里的负载均衡服务，也可以自己搭建。阿里的负载均衡服务比较稳定，并发和连接数都可以很大，建议直接购买。  
+目前测试过nginx和HAproxy,最终HAProxy达到了目标。  
+因为用到了TCP和websocket，所以负载均衡同时需要在4层和7层上代理。 HAProxy的配置文件如下：   
+这个配置不是最优的，但可以工作。
+~~~
+#---------------------------------------------------------------------
+# Example configuration for a possible web application.  See the
+# full configuration options online.
+#
+#   http://haproxy.1wt.eu/download/1.4/doc/configuration.txt
+#
+#---------------------------------------------------------------------
+
+#---------------------------------------------------------------------
+# Global settings
+#---------------------------------------------------------------------
+global
+    # to have these messages end up in /var/log/haproxy.log you will
+    # need to:
+    #
+    # 1) configure syslog to accept network log events.  This is done
+    #    by adding the '-r' option to the SYSLOGD_OPTIONS in
+    #    /etc/sysconfig/syslog
+    #
+    # 2) configure local2 events to go to the /var/log/haproxy.log
+    #   file. A line like the following can be added to
+    #   /etc/sysconfig/syslog
+    #
+    #    local2.*                       /var/log/haproxy.log
+    #
+    log         127.0.0.1 local2
+    chroot      /var/lib/haproxy
+    pidfile     /var/run/haproxy.pid
+    maxconn     400000
+    user        haproxy
+    group       haproxy
+    daemon
+    #ulimit-n  800034  
+    # turn on stats unix socket
+    stats socket /var/lib/haproxy/stats
+
+#---------------------------------------------------------------------
+# common defaults that all the 'listen' and 'backend' sections will
+# use if not designated in their block
+#---------------------------------------------------------------------
+
+
+defaults
+  mode  tcp  #混合模式时关闭 默认的模式mode { tcp|http|health }，tcp是4层，http是7层，health只会返回OK
+  retries 3 #三次连接失败就认为是服务器不可用，也可以通过后面设置 
+  #option dontlognull #不记录健康检查的日志信息   
+  stats refresh 30 #统计页面刷新间隔   
+  option httplog #日志类别http日志格式   
+  option tcplog  #日志类别tcp日志格式
+  option abortonclose #当服务器负载很高的时候，自动结束掉当前队列处理比较久的链接
+  option redispatch #当serverId对应的服务器挂掉后，强制定向到其他健康的服务器  
+  balance roundrobin #默认的负载均衡的方式,轮询方式
+  maxconn 400000  #默认的最大连接数  
+  timeout connect 10m
+  timeout client  120m
+  timeout server  120m
+  #timeout http-keep-alive 10s #http连接生存的时间
+  timeout check   10s
+  timeout queue   50m  #在队列等待连接槽释放的超时时间
+  timeout tunnel  1h  #客户端和服务器端通道非活动超时时间
+  log 127.0.0.1 local0 info #默认日志配置
+
+listen websocket-26888
+  bind 0.0.0.0:26888
+  mode http
+  option http-keep-alive
+  stats enable
+  option forwardfor #如果后端服务器需要获得客户端真实ip需要配置的参数，可以从Http Header中获得客户ip
+  log global
+  balance roundrobin
+  server websrv1 127.0.0.1:13889 check
+  server websrv2 127.0.0.1:13189 check
+#---------------------------------------------------------------------
+# round robin balancing between the various backends
+#---------------------------------------------------------------------
+listen usercenter-16888
+  bind 0.0.0.0:16888
+  balance roundrobin
+  mode tcp
+  maxconn 400000
+  stats enable
+  option tcplog
+  log global 
+  server s1 127.0.0.1:13888 weight 1 maxconn 200000 check send-proxy
+  server s2 127.0.0.1:13188 weight 1 maxconn 200000 check send-proxy
+
+listen admin_stats
+	bind 0.0.0.0:8099 #监听端口
+	mode http         #http的7层模式
+	option httplog    #采用http日志格式
+	#log 127.0.0.1 local0 err
+        stats enable
+	maxconn 10
+	stats refresh 30s #统计页面自动刷新时间
+	stats uri /stats
+
+~~~
