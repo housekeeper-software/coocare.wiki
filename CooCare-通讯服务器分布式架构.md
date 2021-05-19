@@ -98,7 +98,7 @@
   "force_push":true,
   "rpc_timeout_ms":30000, //RPC 超时时间，毫秒
   "service_center_server_port":12890, //ServiceCenter RPC server端口
-  "strictly_transfer_message":false, //严格消息模式，同上  
+  "strictly_transfer_message":true, //**严格消息模式，要支持离线消息，必须为true**  
   "enable_proxy_protocol":true //如果部署在负载均衡的后面
 }
 ~~~
@@ -175,7 +175,18 @@ Android，IOS表示移动端，类型为1
  从架构图上看，ServiceCenter也是可以通过MessageRouter与UserCenter交换信息的，理论和实践都是可行的。之所以没这么做，主要是考虑到  
  每个UserCenter与ServiceCenter保持一条独立的长连接，这样性能会好一些，可以比较充分的发挥系统的性能。  
  如果去掉ServiceCenter这个角色，那么系统就是变成一个没有角色之分的IM通讯系统，可以独立使用。  
- 新版服务器内存使用量增大了一些，使用uint32_t作为连接标识，可以使用42亿次不会重复。以前的版本使用fd作为连接标识，理论上存在错误的风险。     
+ 新版服务器内存使用量增大了一些，使用uint32_t作为连接标识，可以使用42亿次不会重复。以前的版本使用fd作为连接标识，理论上存在错误的风险。
+
+# 离线消息  
+只有工程师给用户发的消息才能离线存储，用户给工程师发的消息不会离线存储。  
+离线消息只有在用户不在线，且没法推送的情况下才会离线存储。  
+当用户通过任意终端上线之后，服务器自动从redis中检索离线消息，然后主动发送给用户。  
+离线消息只能通过TCP/websocket长连接方式发送，不会走推送。  
+离线消息的offline=true，以示区别。  
+离线消息在redis中存储的记录格式：  
+off:uid：消息内容( 二进制方式存储, %b)  
+当用户上线之后，服务器查找上述记录集，读取之后，执行 DEL key。  
+所以，离线消息读取之后就会被删除。       
 
 # 在线状态补充说明  
  UserCenter和ServiceCenter在启动或者正常退出之际，都会清理redis属于自己sid的key，从而清除本实例的全部在线信息。  
