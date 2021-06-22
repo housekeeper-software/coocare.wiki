@@ -26,6 +26,7 @@
 {
   **"server_id":"bjuc"**, //在当前服务器集群中，必须保持唯一性  
   "console_log_level": 0, //log等级，生产环境设置为2 
+  "msg_record":true,//记录转发和推送的消息到redis，用于调试诊断
   "heartbeat_timeout_ms": 720000, //连接超时时间，建议是720秒，表示超过720秒没有交互，认为连接中断。  
   "timing_wheel_granularity": 10, //用于处理心跳和超时。  
   "user_buckets": 128,  //根据UID将用户存储到不同的桶里，提高读写锁的效率，128是上限。  
@@ -36,7 +37,8 @@
   "boss_listen_port": 13888, //TCP侦听端口，只允许一个。  
   "redis_ip": "127.0.0.1", //redis数据库地址  
   "redis_port": 6379, //redis数据库连接端口  
-  "redis_timeout":"1500,2000", //第一个是redis连接超时，第二个是读写超时，毫秒计
+  "redis_timeout":10000, //redis连接超时,毫秒计
+  "redis_pwd":"xxx", //redis 密码
   "ws_port": 13889, //webservice登录端口  
   "ws_options": 0, //websocket的一些选项，可以参考libwebsockets官方网站  
   "ws_protocol_name": "ws", //websocket scheme，客户端连接时，ws://ip:port。  
@@ -47,8 +49,7 @@
   "private_key_string": "", //如果启用TLS通讯，则需要配置证书的密码。  
   "rpc_timeout_ms":30000, //RPC 超时时间，毫秒
   "service_center_server":"127.0.0.1:12890",//ServiceCenter的RPC服务器地址  
-  "message_router_server":"127.0.0.1:10888",//MessageRouter的RPC服务器地址  
-  "strictly_transfer_message":true //严格转发模式，转发之前需要从redis中查询用户在线状态。如果为false，则只要RPC可用，则转发。  
+  "message_router_server":"127.0.0.1:10888",//MessageRouter的RPC服务器地址   
   "enable_proxy_protocol":true //如果部署在负载均衡的后面
 }
 ~~~
@@ -69,6 +70,7 @@
 {
   "server_id":"bjsc", //服务器唯一名称
   "console_log_level": 0,
+  "msg_record":true,//记录转发和推送的消息到redis，用于调试诊断
   "heartbeat_timeout_ms": 720000,
   "timing_wheel_granularity": 10,
   "user_buckets": 128,
@@ -79,7 +81,8 @@
   "boss_listen_port": 12888,
   "redis_ip": "127.0.0.1",
   "redis_port": 6379,
-  "redis_timeout":"1500,2000", //第一个是redis连接超时，第二个是读写超时，毫秒计
+  "redis_timeout":10000, //redis连接超时,毫秒计
+  "redis_pwd":"xxx", //redis 密码
   "ws_port": 12889,
   "ws_options": 0,
   "ws_protocol_name": "ws",
@@ -98,7 +101,6 @@
   "force_push":true,
   "rpc_timeout_ms":30000, //RPC 超时时间，毫秒
   "service_center_server_port":12890, //ServiceCenter RPC server端口
-  "strictly_transfer_message":true, //**严格消息模式，要支持离线消息，必须为true**  
   "enable_proxy_protocol":true //如果部署在负载均衡的后面
 }
 ~~~
@@ -175,7 +177,7 @@ Android，IOS表示移动端，类型为1
  从架构图上看，ServiceCenter也是可以通过MessageRouter与UserCenter交换信息的，理论和实践都是可行的。之所以没这么做，主要是考虑到  
  每个UserCenter与ServiceCenter保持一条独立的长连接，这样性能会好一些，可以比较充分的发挥系统的性能。  
  如果去掉ServiceCenter这个角色，那么系统就是变成一个没有角色之分的IM通讯系统，可以独立使用。  
- 新版服务器内存使用量增大了一些，使用uint32_t作为连接标识，可以使用42亿次不会重复。以前的版本使用fd作为连接标识，理论上存在错误的风险。
+ 新版服务器内存使用量增大了一些，使用uint64_t作为连接标识，此生没有溢出的机会。
 
 # 离线消息  
 只有工程师给用户发的消息才能离线存储，用户给工程师发的消息不会离线存储。  
