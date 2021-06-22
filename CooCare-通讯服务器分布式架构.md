@@ -60,8 +60,7 @@
   每个UserCenter通过RPC连接到ServiceCenter之后，ServiceCenter将本机在线的工程师列表转发给UserCenter。也就是说，每个UserCenter都保持  
   一份ServiceCenter的工程师在线列表。这样，用户端来查询工程师列表时，UserCenter只在本机内存中查找。  
   当然，工程师登录、下线、改变状态也可以通过RPC连接即时通知所有的UserCenter，UserCenter自行更新内存中的工程师列表状态。  
-  工程师发送给用户的消息，ServiceCenter有两种方式转发给UserCenter，其一是直接广播给每个UserCenter，UserCenter自行判断这个消息的目标用户  
-  是否在本机，如果在则转发，否则无视。其二，就是所谓的严格转发模式，先查redis确定用户的登录的UserCenter名称，然后指转给一个或者多个  
+  工程师发送给用户的消息，ServiceCenter先查redis确定用户的登录的UserCenter名称，然后指转给一个或者多个  
   UserCenter，用户可能在多个UserCenter上登录，所以，这里可能转发给多个。  
 ## 配置说明  
   ServiceCenter服务器需要配置一个唯一的名称。同时对外提供TCP登录端口和websocket登录端口。  
