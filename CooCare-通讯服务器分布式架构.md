@@ -286,7 +286,7 @@ defaults
   log 127.0.0.1 local0 info #默认日志配置
 
 listen usercenter-websocket-26888
-  bind 0.0.0.0:26888
+  bind 0.0.0.0:26888 ssl crt /etc/cert/coocare.pem  #enable SSL,please use wss://xxx
   mode http
   option http-keep-alive
   stats enable
