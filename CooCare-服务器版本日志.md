@@ -33,3 +33,11 @@
 1.支持 AES256加密方式
 2.协议版本号升级到3，以支持新的加密方式
 ```
+
+### Ver:4.0.0.2594 (2021/12/15 17:00)  
+```
+1.libwebsockets 使用外部消息循环 libevent,具体参考： 
+https://github.com/housekeeper-software/tech/wiki/Libwebsocket-lws_service-%E9%98%BB%E5%A1%9E
+```
+
+
