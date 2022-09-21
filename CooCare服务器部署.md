@@ -13,10 +13,13 @@ registry.cn-shanghai.aliyuncs.com/smartlife-docker/usercenter:latest：用户登
 通过执行init.sh可以一次完成部署。前提是一台新服务器（dedian 10.9)，什么都不用装。将几个文件复制到某个目录即可。
 
 # docker-compose.yml
+这里演示了创建三个usercenter，负载均衡相应的要改下
+/etc/haproxy/haproxy.cfg
+systemctl restart haproxy
 ~~~
 version: '3.1'
 services:
- messageroute:
+  messageroute:
     image: registry.cn-shanghai.aliyuncs.com/smartlife-docker/messageroute:latest
     restart: always
     container_name: "messageroute"
@@ -24,16 +27,16 @@ services:
     ports:
       - "11888:11888" #messageroute listen tcp port
     volumes:
-      - /usr/local/coocare/messageroute/etc:/app/etc 
-      - /usr/local/coocare/messageroute/log:/app/log 
-      - /etc/localtime:/etc/localtime      
+      - /usr/local/coocare/messageroute/etc:/app/etc
+      - /usr/local/coocare/messageroute/log:/app/log
+      - /etc/localtime:/etc/localtime
     environment:
       - "TZ=Asia/Shanghai"
     networks:
       default:
         ipv4_address: 172.18.0.12
 
- servicecenter:
+  servicecenter:
     image: registry.cn-shanghai.aliyuncs.com/smartlife-docker/servicecenter:latest
     restart: always
     container_name: "servicecenter"
@@ -44,28 +47,28 @@ services:
       - "11889:11889" #servicecenter listen port,comminucation with all usercenter
     volumes:
       - /usr/local/coocare/servicecenter/etc:/app/etc
-      - /usr/local/coocare/servicecenter/log:/app/log 
-      - /etc/localtime:/etc/localtime      
+      - /usr/local/coocare/servicecenter/log:/app/log
+      - /etc/localtime:/etc/localtime
     environment:
       - "TZ=Asia/Shanghai"
-      - COOCARE_SERVER_ID=bjsc1 #服务器id
-      - COOCARE_REDIS=192.168.0.107,6379,10000,ssc82893388 # redis配置
-      - COOCARE_MYSQL=192.168.0.107,3306,root,root,mysql,cc5_engineer_online,600 #数据库配置
-      - COOCARE_PUSHURL=https://www.baidu.com/msg #推送url地址
-      - COOCARE_STATEURL=https://www.baidu.com/msg #工程师下线通知url地址
-      - COOCARE_CONNECT_THREAD=10  #10个socket线程
-      - COOCARE_TASK_THREAD=10 # 10个任务处理线程
-      - COOCARE_WEBSOCKET_THREAD=2 # 2个websocket登录线程
-      - COOCARE_HEARTBEAT=720000 #心跳超时，毫秒
-      - COOCARE_ENABLEPROXY=true #是否前置负载均衡，一般为true
-      - COOCARE_FORCEPUSH=true #是否强制推送
-      - COOCARE_RECORD=false #是否记录消息
-      - COOCARE_RABBITMQ= #保留
+      - COOCARE_SERVER_ID=bjsc1
+      - COOCARE_REDIS=192.168.0.107,6379,10000,ssc82893388
+      - COOCARE_MYSQL=192.168.0.107,3306,root,root,mysql,cc5_engineer_online,600
+      - COOCARE_PUSHURL=https://www.baidu.com/msg
+      - COOCARE_STATEURL=https://www.baidu.com/msg
+      - COOCARE_CONNECT_THREAD=10
+      - COOCARE_TASK_THREAD=10
+      - COOCARE_WEBSOCKET_THREAD=2
+      - COOCARE_HEARTBEAT=720000
+      - COOCARE_ENABLEPROXY=true
+      - COOCARE_FORCEPUSH=true
+      - COOCARE_RECORD=false
+      - COOCARE_RABBITMQ=
     networks:
       default:
         ipv4_address: 172.18.0.13
 
- usercenter-bjuca:
+  usercenter-bjuca:
     image: registry.cn-shanghai.aliyuncs.com/smartlife-docker/usercenter:latest
     restart: always
     container_name: "usercenter-bjuca"
@@ -74,9 +77,9 @@ services:
       - "13888:13188" #tcp listen port 
       - "13889:13189" #websocket listen port
     volumes:
-      - /usr/local/coocare/usercenter/etc:/app/etc 
-      - /usr/local/coocare/usercenter/a/log:/app/log 
-      - /etc/localtime:/etc/localtime      
+      - /usr/local/coocare/usercenter/etc:/app/etc
+      - /usr/local/coocare/usercenter/a/log:/app/log
+      - /etc/localtime:/etc/localtime
     environment:
       - "TZ=Asia/Shanghai"
       - COOCARE_SERVER_ID=bjuca
@@ -94,18 +97,18 @@ services:
       default:
         ipv4_address: 172.18.0.14
 
- usercenter-bjucb:
+  usercenter-bjucb:
     image: registry.cn-shanghai.aliyuncs.com/smartlife-docker/usercenter:latest
     restart: always
     container_name: "usercenter-bjucb"
     privileged: true
     ports:
-      - "13188:13188" #tcp listen port 
-      - "13189:13189" #websocket listen port
+      - "14888:13188" #tcp listen port 
+      - "14889:13189" #websocket listen port
     volumes:
       - /usr/local/coocare/usercenter/etc:/app/etc
-      - /usr/local/coocare/usercenter/b/log:/app/log 
-      - /etc/localtime:/etc/localtime      
+      - /usr/local/coocare/usercenter/b/log:/app/log
+      - /etc/localtime:/etc/localtime
     environment:
       - "TZ=Asia/Shanghai"
       - COOCARE_SERVER_ID=bjucb
@@ -123,10 +126,40 @@ services:
       default:
         ipv4_address: 172.18.0.15
 
+  usercenter-bjucc: 
+   image: registry.cn-shanghai.aliyuncs.com/smartlife-docker/usercenter:latest
+   restart: always
+   container_name: "usercenter-bjucc"
+   privileged: true
+   ports:
+    - "15888:13188" #tcp listen port 
+    - "15889:13189" #websocket listen port
+   volumes:
+    - /usr/local/coocare/usercenter/etc:/app/etc
+    - /usr/local/coocare/usercenter/c/log:/app/log
+    - /etc/localtime:/etc/localtime
+   environment:
+    - "TZ=Asia/Shanghai"
+    - COOCARE_SERVER_ID=bjucc
+    - COOCARE_REDIS=192.168.0.107,6379,10000,ssc82893388
+    - COOCARE_PUSHURL=https://www.baidu.com/msg
+    - COOCARE_CONNECT_THREAD=10
+    - COOCARE_TASK_THREAD=10
+    - COOCARE_WEBSOCKET_THREAD=2
+    - COOCARE_HEARTBEAT=720000
+    - COOCARE_ENABLEPROXY=true
+    - COOCARE_FORCEPUSH=true
+    - COOCARE_RECORD=false
+    - COOCARE_RABBITMQ=
+   networks:
+    default:
+      ipv4_address: 172.18.0.16
+
 networks:
- default:
-  external:
-   name: coocare
+  default:
+    external:
+      name: coocare
+
 
 ~~~
 
