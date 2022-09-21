@@ -165,6 +165,8 @@ networks:
 
 # usercenter扩展
 ~~~
+如果部署在单独的服务器上，只要从上面复制一个过去就可以了，不同的服务器可以使用相同的端口。  
+
 在docker-compose.yml增加usercenter,需要修改的地方： 
  usercenter-bjucc: 这个要改  
  - /usr/local/coocare/usercenter/c/log:/app/log，将其中的c换成别的，确保日志不会输出到其他容器的文件里  
