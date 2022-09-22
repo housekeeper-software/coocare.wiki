@@ -83,16 +83,23 @@ systemctl restart haproxy
 
 # 修改配置
 ~~~
-主要修改 docker-compose.yml
-      - COOCARE_REDIS=
-      - COOCARE_MYSQL=
-      - COOCARE_PUSHURL=https://www.baidu.com/msg
-      - COOCARE_STATEURL=https://www.baidu.com/msg
+在docker-compose.yml所在目录下,执行如下命令:
+touch .env
+然后在.env文件写入：
+REDIS=redis的配置
+MYSQL=mysql的配置
+PUSHURL=推送url
+STATEURL=工程师状态url
+
 ~~~
 
 # 构建
 ~~~
 执行deploy.sh 即可完成
+验证配置是否正确： 
+容器启动之后，在如下的位置：
+usr/local/coocare/sevicecenter/etc
+usr/local/coocare/usercenter/etc
 ~~~
 
 # usercenter扩展
