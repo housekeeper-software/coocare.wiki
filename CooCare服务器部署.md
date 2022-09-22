@@ -34,11 +34,12 @@ apt-get -y install apt-utils gnupg ca-certificates procps net-tools wget curl vi
  
 
 echo "fs.file-max=102400" >> /etc/sysctl.conf
+echo "net.core.somaxconn = 10240" >> /etc/sysctl.conf
 echo "root soft nofile 204800" >> /etc/security/limits.conf
 echo "root hard nofile 204800" >> /etc/security/limits.conf
 echo "evan soft nofile 204800" >> /etc/security/limits.conf
 echo "evan hard nofile 204800" >> /etc/security/limits.conf
-echo "net.core.somaxconn = 10240" >> /etc/sysctl.conf
+
 sysctl -p
 
 apt-get -y install haproxy
@@ -63,15 +64,8 @@ mkdir -p /etc/cert
 cp cert/coocare.pem /etc/cert/coocare.pem
  
 mkdir -p /usr/local/coocare/messageroute/etc
-mkdir -p /usr/local/coocare/messageroute/log
-
 mkdir -p /usr/local/coocare/servicecenter/etc
-mkdir -p /usr/local/coocare/servicecenter/log
-
-mkdir -p /usr/local/coocare/usercenter/etc
-mkdir -p /usr/local/coocare/usercenter/a/log
-mkdir -p /usr/local/coocare/usercenter/b/log
- 
+mkdir -p /usr/local/coocare/usercenter/etc 
 cp ./conf/messageroute.json /usr/local/coocare/messageroute/etc/conf.json
 cp ./conf/servicecenter.json /usr/local/coocare/servicecenter/etc/conf.json
 cp ./conf/usercenter.json /usr/local/coocare/usercenter/etc/conf.json
