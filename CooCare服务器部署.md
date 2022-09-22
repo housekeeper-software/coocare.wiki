@@ -88,8 +88,8 @@ docker network create --driver bridge --subnet 172.18.0.0/16 --gateway 172.18.0.
 # 修改配置
 ~~~
 主要修改 docker-compose.yml
-      - COOCARE_REDIS=192.168.0.107,6379,10000,ssc82893388
-      - COOCARE_MYSQL=192.168.0.107,3306,root,root,mysql,cc5_engineer_online,600
+      - COOCARE_REDIS=
+      - COOCARE_MYSQL=
       - COOCARE_PUSHURL=https://www.baidu.com/msg
       - COOCARE_STATEURL=https://www.baidu.com/msg
 ~~~
