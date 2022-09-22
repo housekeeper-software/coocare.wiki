@@ -38,7 +38,7 @@ echo "root soft nofile 204800" >> /etc/security/limits.conf
 echo "root hard nofile 204800" >> /etc/security/limits.conf
 echo "evan soft nofile 204800" >> /etc/security/limits.conf
 echo "evan hard nofile 204800" >> /etc/security/limits.conf
-
+echo "net.core.somaxconn = 10240" >> /etc/sysctl.conf
 sysctl -p
 
 apt-get -y install haproxy
