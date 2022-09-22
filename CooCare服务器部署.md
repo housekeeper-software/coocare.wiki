@@ -12,6 +12,7 @@ registry.cn-shanghai.aliyuncs.com/smartlife-docker/usercenter:latest：用户登
 # 新服务器初始化
 ~~~
 为可靠起见，新服务器系统必须为Debian 10.9。
+需要将证书复制到 cert 目录，名字是 coocare.pem(免密)
 初始化过程包含安装docker和docker-compose，以及haproxy和将配置文件复制到指定的位置
 
 #!/bin/bash
@@ -78,12 +79,7 @@ cp ./conf/usercenter.json /usr/local/coocare/usercenter/etc/conf.json
 systemctl restart haproxy
 ~~~
 
-# 初始化运行环境
-~~~
-创建网桥： 
-docker network create --driver bridge --subnet 172.18.0.0/16 --gateway 172.18.0.1 coocare
-以上各个容器都挂在这个网桥上。
-~~~
+
 
 # 修改配置
 ~~~
@@ -94,12 +90,9 @@ docker network create --driver bridge --subnet 172.18.0.0/16 --gateway 172.18.0.
       - COOCARE_STATEURL=https://www.baidu.com/msg
 ~~~
 
-# 配置
+# 构建
 ~~~
-开始部署，需要登录下阿里云
-docker login -u xxx@xxx.com -p xxx registry.cn-shanghai.aliyuncs.com
-docker-compose up -d
-即可完成
+执行deploy.sh 即可完成
 ~~~
 
 # usercenter扩展
