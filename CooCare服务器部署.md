@@ -98,8 +98,9 @@ STATEURL=工程师状态url
 执行deploy.sh 即可完成
 验证配置是否正确： 
 容器启动之后，在如下的位置：
-usr/local/coocare/sevicecenter/etc
-usr/local/coocare/usercenter/etc
+/usr/local/coocare/sevicecenter/etc/
+/usr/local/coocare/usercenter/etc
+以上目录下有以serverid开头的 json文件，就是容器当前使用的配置，检查配置是否正确
 ~~~
 
 # usercenter扩展
