@@ -1,5 +1,5 @@
 # eproxy工作原理图
-![架构图](https://github.com/housekeeper-software/coocare/blob/main/eproxy.jpg)
+![架构图](https://github.com/housekeeper-software/coocare/blob/5cbb7df81bf84bf600664abe15c2bc3231050e27/eproxy.jpg)
 # eproxy工作机制
 ~~~
 1. eproxy启动后，先从下述接口获取需要登录的工程师列表，如果有多台eproxy服务器，则每个服务器有唯一的数字标识，从1开始。
