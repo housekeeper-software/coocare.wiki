@@ -1,3 +1,5 @@
+# eproxy工作原理图
+[kuangtu ](https://github.com/housekeeper-software/coocare/blob/main/gateway%20(8).jpg)
 # eproxy工作机制
 ~~~
 1. eproxy启动后，先从下述接口获取需要登录的工程师列表，如果有多台eproxy服务器，则每个服务器有唯一的数字标识，从1开始。
@@ -5,7 +7,6 @@
 2. eproxy开始登录通讯服务器，在登录过程中，首先进行web登录，如下接口2所示。得到token和通讯服务器地址（内网地址），然后进行通讯登录。   
 3. 根据配置启动rabbitmq客户端，对于user_to_web，几个队列，eproxy强行生成队列。反向的几个队列，如果不存在，eproxy会一直尝试，但不会强制  
    生成。这个由后端强制创建。  
-4. 
 ~~~
 # 获取需要登录的工程师列表
 ~~~
