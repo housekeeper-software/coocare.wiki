@@ -27,8 +27,9 @@
       "type":0,
       "text":"this is a text message"
    },
-   "sendCount":1000,
-   "sendInterval":10,
+   "sendCount":1000, #发多少组
+   "sendPerTime":50, # 每个时钟发多少组，提高并发
+   "sendInterval":10, # 时间间隔
    "reportInterval":5000
 }
 ~~~
