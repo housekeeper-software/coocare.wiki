@@ -65,7 +65,8 @@ cp cert/coocare.pem /etc/cert/coocare.pem
  
 mkdir -p /usr/local/coocare/messageroute/etc
 mkdir -p /usr/local/coocare/servicecenter/etc
-mkdir -p /usr/local/coocare/usercenter/etc 
+mkdir -p /usr/local/coocare/usercenter/etc
+ 
 cp ./conf/messageroute.json /usr/local/coocare/messageroute/etc/conf.json
 cp ./conf/servicecenter.json /usr/local/coocare/servicecenter/etc/conf.json
 cp ./conf/usercenter.json /usr/local/coocare/usercenter/etc/conf.json
