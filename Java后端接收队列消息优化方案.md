@@ -106,3 +106,10 @@ producer：
 }
 
 ~~~
+
+# 通讯服务器的优化
+~~~
+通讯服务器为了支持docker-compose做了一些配置上的优化，与核心业务无关。  
+同时处理了SIGTERM事件（docker stop的时候docker会发送这个信号给容器内进程），实现GracefulShutdown。  
+如果主机CPU占用过高，可以考虑将 servicecenter单独部署。同时增加 usercenter 容器数量。
+~~~
