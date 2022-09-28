@@ -7,8 +7,8 @@ ws://47.92.164.31:18080/coocare
 ~~~
 {
    "cmd":"start",
-   "communicationServer":"192.168.180.70:10888",
-   "redis":"192.168.180.70:6379,ssc82893388",
+   "communicationServer":"192.168.0.105:10888",
+   "redis":"192.168.0.105:6379,ssc82893388",
    "engineer":[
       "E0000000001",
       "E0000000002",
@@ -78,8 +78,8 @@ ws://47.92.164.31:18080/coocare
       "text":"this is a text message"
    },
    "threadCount":10,
-   "sendCount":1000, 
-   "sendInterval":10,
+   "sendCount":10000000, //需要发送多少组，最终的消息数量是 这个数字乘以工程师的数量
+   "sendInterval":10, //间隔多少毫秒发送一组
    "reportInterval":5000
 }
 ~~~
@@ -93,47 +93,47 @@ ws://47.92.164.31:18080/coocare
 ~~~
 {
    "cmd":"create_user",
-   "redis":"192.168.180.70:6379,ssc82893388",
+   "redis":"192.168.0.107:6379,ssc82893388",
    "user":[
       {
-         "uid":"C0000000001",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000001",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000002",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000002",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000003",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000003",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000004",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000004",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000005",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000005",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000006",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000006",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000007",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000007",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000008",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000008",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000009",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000009",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       },
       {
-         "uid":"C0000000010",
-         "token":"2ac7c68cb83333ab1f49c09c8b2572eb2e22d1dc",
+         "uid":"E0000000010",
+         "token":"ed5bab8f856f832643e5b37841716d8cb8eb551d"
       }
    ]
 }
