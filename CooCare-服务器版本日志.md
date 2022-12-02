@@ -64,4 +64,8 @@ docker exec -it servicecenter /bin/bash
 13. 重新实现TimingWheel，快速哈希算法
 14. 实现对代理协议(HAProxy procotol V1,V2)的自动支持，无需配置(以前需要配置指定是否支持代理协议)，HAproxy protocol主要用于在负载均衡后端可以获得连接的真实IP。  
 15. C++版本最低为17。低于此版本将无法编译。  
+16. TCP连接的心跳超时改成5分钟，websocket超时设置为100秒。内存回收频率改成1小时。对于TCP心跳包，客户端需要在5分钟内发3~4此心跳包。 websocket连接，客户端可设置为  
+    30秒发一次PING包。
+17. 但凡数据库的地方都改成自动创建数据库和表（如果账号权限足够创建数据库的话）  
+18. 构建容器时，servicecenter和所有的usercenter tcp和websocket 内部侦听端口都一样。
 ~~~
