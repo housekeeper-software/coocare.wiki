@@ -62,4 +62,6 @@ docker exec -it servicecenter /bin/bash
 11. 重新实现了异步 HttpRequest，代码源自 chromeos ，仓库在(https://chromium.googlesource.com/chromiumos/platform2/+/refs/heads/firmware-celes-7287.92.B/) 
 12. 将通用代码提取到 common目录下。  
 13. 重新实现TimingWheel，快速哈希算法
+14. 实现对代理协议(HAProxy procotol V1,V2)的自动支持，无需配置(以前需要配置指定是否支持代理协议)，HAproxy protocol主要用于在负载均衡后端可以获得连接的真实IP。  
+15. C++版本最低为17。低于此版本将无法编译。  
 ~~~
