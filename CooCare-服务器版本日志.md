@@ -40,4 +40,26 @@
 https://github.com/housekeeper-software/tech/wiki/Libwebsocket-lws_service-%E9%98%BB%E5%A1%9E
 ```
 
+### Ver:1.0.0.3370 (2022/12/02 09:49)
+~~~
+此版本编译时间为：2022-12-02 09:19:04，并且大版本号回归到1.0.0，这是编译服务器迁移之后忘记修改主版本号所致，不影响功能。 
+并且所有代码迁移到V3目录。   
+可以在服务器上执行如下命令查看版本信息：   
+docker exec -it servicecenter /bin/bash
+./servicecenter --version  
+其他容器同理。  
 
+1. 主要的修改是增加 engineerproxy和 rabbitmq 组件，使之后端收发消息更加简单高效。  
+2. 增加用户给工程师的消息离线存储。 
+3. relogin命令，在control字段增加了如同 kickout一样的信息，表明终端在哪里登录。
+4. 消息一旦存入redis，ack消息中offline=true
+5. 登录时，服务器会将离线消息逐条转发给客户端。并置offline=true。V3版本，服务器会将超过100条的离线消息删除早期的，只保留最新的100条转发给客户端。
+6. 配置文件格式全部更换了。在v3/docker/docker-compose目录下可以看到模板。docker-compose环境变量也有一些更改。
+7. 移除了rabbitmq system_event通道。engineerproxy会将转发失败的消息，比如转发给通讯服务器，或者从通讯服务器转发给rabbitmq记录在数据库中。
+8. 通过docker-compose启动之后，在 /usr/local/coocare/各个项目的目录下的log目录，保存当前使用的配置，名字都叫 current.json。该目录还包含一个 restart.txt，记录容器自动重启的时间
+9. 工程师端收到消息须立即发送回执，以便服务器删除消息缓存。  
+10. 重新实现了websocket连接，代码源自 android 源码仓库中的 cuttlefish(https://android.googlesource.com/device/google/cuttlefish/+/refs/heads/android13-platform-release)  
+11. 重新实现了异步 HttpRequest，代码源自 chromeos ，仓库在(https://chromium.googlesource.com/chromiumos/platform2/+/refs/heads/firmware-celes-7287.92.B/) 
+12. 将通用代码提取到 common目录下。  
+13. 重新实现TimingWheel，快速哈希算法
+~~~
