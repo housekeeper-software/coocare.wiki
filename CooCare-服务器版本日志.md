@@ -93,3 +93,10 @@ docker exec -it servicecenter /bin/bash
 3. 将stl map/set替换为 absl::flat_hash_map, flat_hash_set，速度是标准库的一倍。
 4. 提供一个高效的ID自增生成服务器，类似redis自增键，但可以离线存储。接口使用 ZeroMQ，详见（[wiki](https://github.com/housekeeper-software/coocare/wiki/ID%E8%87%AA%E5%A2%9E%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8D%8F%E8%AE%AE)）   
 ~~~
+
+### Ver:1.0.0.3410 (2022/12/20 16:00)
+~~~
+编译时间： 2022-12-20 16:06:03
+1. 将原先得 CFLAGS= -march=native 改成 -msse -msse2 -msse3，native编译出来的在低端PC上无法运行，因为不支持编译机的高级指令。 
+   ABSL 需要用到 -msse3，对hash的一些指令集优化  
+~~~
