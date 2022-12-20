@@ -91,5 +91,5 @@ docker exec -it servicecenter /bin/bash
 1. 移除xxhash第三方库
 2. 集成google abseil-cpp-20220623.1 (https://abseil.io/)
 3. 将stl map/set替换为 absl::flat_hash_map, flat_hash_set，速度是标准库的一倍。
-4. 提供一个高效的ID自增生成服务器，类似redis自增键，但可以离线存储。接口使用 ZeroMQ，详见wiki说明（https://github.com/housekeeper-software/coocare/wiki/ID%E8%87%AA%E5%A2%9E%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8D%8F%E8%AE%AE）   
+4. 提供一个高效的ID自增生成服务器，类似redis自增键，但可以离线存储。接口使用 ZeroMQ，详见（[wiki](https://github.com/housekeeper-software/coocare/wiki/ID%E8%87%AA%E5%A2%9E%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8D%8F%E8%AE%AE)）   
 ~~~
