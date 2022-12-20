@@ -84,3 +84,12 @@ docker exec -it servicecenter /bin/bash
 编译时间： 2022-12-05 07:36:53
 1. 如果客户端登录没有指定状态，比如在线，隐身，强制为在线。  
 ~~~
+
+### Ver:1.0.0.3408 (2022/12/20 09:22)
+~~~
+编译时间： 2022-12-20 09:22:44
+1. 移除xxhash第三方库
+2. 集成google abseil-cpp-20220623.1 (https://abseil.io/)
+3. 将stl map/set替换为 absl::flat_hash_map, flat_hash_set，速度是标准库的一倍。
+4. 提供一个高效的ID自增生成服务器，类似redis自增键，但可以离线存储。接口使用 ZeroMQ，详见wiki说明   
+~~~
