@@ -218,3 +218,45 @@ output: {
 
 --cmd=free，最好在用户比较少的时候用，因为tcmalloc 会锁住所有内存
 ~~~
+
+# 升级服务器
+~~~
+每台服务器应当复制 compose/im/lite/update.sh 到本机某个地方
+升级时，执行 ./update.sh即可完成，无需其他操作。
+~~~
+
+# 负载均衡配置
+~~~
+总体而言负载均衡无需配置，因为 compose中已经配置好了，主要看如下三个部分：
+listen tcp-16888
+  bind 0.0.0.0:16888
+  balance roundrobin
+  mode tcp
+  stats enable
+  option tcplog
+  log global 
+  server s1 127.0.0.1:20888 weight 1 maxconn 200000 check  send-proxy
+
+listen wss-16889
+  bind 0.0.0.0:16889 ssl crt /etc/cert/coocare.pem
+  mode http
+  option http-keep-alive
+  stats enable
+  option forwardfor #如果后端服务器需要获得客户端真实ip需要配置的参数，可以从Http Header中获得客户ip
+  log global
+  maxconn 200000
+  balance roundrobin
+  server websrv1 127.0.0.1:20889 check
+
+listen ws-16990
+  bind 0.0.0.0:16990 
+  mode http
+  option http-keep-alive
+  stats enable
+  option forwardfor #如果后端服务器需要获得客户端真实ip需要配置的参数，可以从Http Header中获得客户ip
+  log global
+  maxconn 10000
+  balance roundrobin
+  server websrv1 127.0.0.1:20889 check
+
+~~~
