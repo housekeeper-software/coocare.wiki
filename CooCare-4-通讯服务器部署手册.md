@@ -56,6 +56,10 @@ docker-compose.yml位于 compose/mongodb 目录
 cd compose/mongodb
 docker-compose up -d
 完成
+
+这里需要注意：可以通过 mongodb url 设置连接池，方法是：在url末尾添加： ?maxPoolSize=10
+这里的数字应当 >= 配置文件中的taskThreadCount数目。
+通讯服务器使用的是 mongodb-c-driver 最新版，可以支持 mongodb 8。
 ~~~
 
 # 安装 IM 通讯服务器镜像
