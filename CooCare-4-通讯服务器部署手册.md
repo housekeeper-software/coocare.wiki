@@ -268,7 +268,7 @@ listen ws-16990
 # 最终部署方案
 ## VNC中转服务器 
 主机：规格：
-ecs.e-c1m2.large(2vcpu,4G),debian 10,40G,带宽按照现在的带宽，10000多/年
+ecs.e-c1m2.large(2vcpu,4G),debian 10,40G,4M基础带宽，1520/年
 ~~~
 容器部署，无需外部数据库，也不需要负载均衡
 ~~~
@@ -279,4 +279,4 @@ redis 从阿里云购买，规格：
  标准版，单可用区，redis 7.0，不启用集群，分片规格2GB，分片数量1，读写分离（关闭），内网带宽要调整到最高，1000多/年
 mongodb 与 IM 服务器装在一起
 IM虚拟主机：规格：
-  ecs.e-c1m2.2xlarge(8vcpu,16GB), debian 10,ESSD(100G),带宽8M  ~7500/年
+  ecs.e-c1m2.2xlarge(8vcpu,16GB), debian 10,ESSD(100G),带宽4M  ~5000/年
